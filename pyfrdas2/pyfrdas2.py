@@ -50,7 +50,7 @@ def generate_file(file_bytes, year, siren, encryption="prod"):
     if not isinstance(file_bytes, bytes):
         raise ValueError("The file_bytes argument must be a bytes.")
     key_year = year
-    if key_year == 2024:  # keys unchanged in 2024
+    if key_year in (2024, 2025):  # keys unchanged in 2025
         key_year = 2023
     if encryption in ("prod", "test"):
         prefix = "DSAL_"
