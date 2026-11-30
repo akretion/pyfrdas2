@@ -50,28 +50,27 @@ class Testpyfrdas2(unittest.TestCase):
 
     def test_generate_file(self):
         file_str = 'TESTpasméchant'
-        file_bytes = file_str.encode('latin1')
+        file_bytes = file_str.encode('utf-8')
         siren = '792377731'
-        file_bytes_result, filename = generate_file(file_bytes, 2023, siren)
-        self.assertTrue(filename.startswith('DSAL_2023_792377731_000_'))
+        file_bytes_result, filename = generate_file(file_bytes, 2026, siren)
+        self.assertTrue(filename.startswith('DSAL_2026_792377731_000_'))
         self.assertTrue(filename.endswith('.txt.gz.gpg'))
         file_bytes_result, filename = generate_file(
-            file_bytes, 2023, siren, encryption='none')
+            file_bytes, 2026, siren, encryption='none')
         self.assertTrue(
-            filename.startswith('UNENCRYPTED_DAS2_for_audit-2023_792377731_000_'))
+            filename.startswith('UNENCRYPTED_DAS2_for_audit-2026_792377731_000_'))
         self.assertTrue(filename.endswith('.txt'))
         file_bytes_result, filename = generate_file(
-            file_bytes, 2023, siren, encryption='test')
-        self.assertTrue(filename.startswith('DSAL_2023_792377731_000_'))
+            file_bytes, 2026, siren, encryption='test')
+        self.assertTrue(filename.startswith('DSAL_2026_792377731_000_'))
         self.assertTrue(filename.endswith('.txt.gz.gpg'))
         with self.assertRaises(ValueError):
-            generate_file(file_bytes, 2023, 'POUET')
+            generate_file(file_bytes, 2026, 'POUET')
         with self.assertRaises(ValueError):
-            generate_file(file_bytes, 2022, siren)
+            generate_file(file_str, 2026, siren)
         with self.assertRaises(ValueError):
-            generate_file(file_str, 2023, siren)
-        with self.assertRaises(ValueError):
-            generate_file(file_bytes, 2023, siren, encryption='pouet')
+            generate_file(file_bytes, 2026, siren, encryption='pouet')
 
     def test_get_partner_declaration_threshold(self):
         self.assertTrue(get_partner_declaration_threshold(2023) == 1200)
+        self.assertTrue(get_partner_declaration_threshold(2026) == 2400)

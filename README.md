@@ -1,6 +1,6 @@
-This python library help generate the **TéléTD files** for the french fiscal administration, which include **DAS2**, also called *Déclaration d'honoraires*. It is used by the OCA module l10n\_fr\_das2 from [OCA/l10n-france](https://github.com/OCA/l10n-france).
+This python library help generate the **TéléTD files** for the french fiscal administration, which include **DAS2**, also called [*Déclaration d'honoraires*](https://entreprendre.service-public.gouv.fr/vosdroits/F31431). It is used by the OCA module l10n\_fr\_das2 from [OCA/l10n-france](https://github.com/OCA/l10n-france).
 
-The French fiscal administration updates the encryption keys for DAS2 files every year. The encryption keys are updated in this module, which avoids updating the OCA module l10n\_fr\_das2 for every Odoo version. The specifications of the DAS2 file and the encryption keys are available on [www.impots.gouv.fr/tiers-declarants-0](https://www.impots.gouv.fr/tiers-declarants-0).
+The French fiscal administration updates the encryption keys for DAS2 regularly. The encryption keys are updated in this module, which avoids updating the OCA module l10n\_fr\_das2 for every Odoo version. The specifications of the DAS2 file and the encryption keys are available on [www.impots.gouv.fr/tiers-declarants-0](https://www.impots.gouv.fr/tiers-declarants-0).
 
 ## Licence
 
@@ -12,6 +12,7 @@ This library is published under the [GNU Lesser General Public License v2.1](htt
 
 ## Changelog
 
+* version 0.11 dated 2026-11-30: PGP keys for 2026 are the same as last year.
 * version 0.10 dated 2025-11-19: PGP keys for 2025 are the same as last year.
 * version 0.9 dated 2025-06-17: drop pgpy because it is not maintained. Replace by python-gnupg, a python wrapper on gpg. Add pyfrdas2.\_\_version\_\_ to get the version of the lib.
 * version 0.8 dated 2025-06-06: switch back to pgpy because pgpy13 solves the warning but requires a minimum version of cryptography which breaks odoo tests on python 3.10.

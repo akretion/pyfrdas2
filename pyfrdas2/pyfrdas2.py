@@ -50,7 +50,9 @@ def generate_file(file_bytes, year, siren, encryption="prod"):
     if not isinstance(file_bytes, bytes):
         raise ValueError("The file_bytes argument must be a bytes.")
     key_year = year
-    if key_year in (2024, 2025):  # keys unchanged in 2025
+    # current key expires on 2028-08-28
+    # so DGFiP will probably publish a new key for year 2027 declared in 2028
+    if key_year in (2024, 2025, 2026):
         key_year = 2023
     if encryption in ("prod", "test"):
         prefix = "DSAL_"
